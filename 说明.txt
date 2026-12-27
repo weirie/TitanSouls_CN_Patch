@@ -1,0 +1,53 @@
+﻿泰坦之魂（Titan Souls）Steam 版 简体中文补丁
+================================================
+
+一、这个补丁做了什么
+--------------------
+1. 文本：游戏原生只有 英/法/德/意/葡/西 六种语言，没有中文。
+   本补丁在 data\gametext.xml 中新增 language="chinese" 的完整简体中文文本，
+   共 264 条，覆盖：主菜单、选项、存档界面、操作提示、Boss 名称与称号、
+   Elder 对话、27 个 Steam 成就名称与描述，以及游戏内隐藏的 PSN/说明书文本。
+   没有改动任何英文原文本。
+2. 字体：游戏用 stb_truetype 渲染 TTF 字体。原字体 Andrios-Font.ttf 不含汉字，
+   且其字面高度只有汉字的约一半。补丁把 IMG\Andrios-Font.ttf 换成了
+   开源像素字体「Zpix 最像素」（github.com/SolidZORO/zpix-pixel-font），
+   并按其原始度量做了等比调整（字面整体 ×2.1），让中文在游戏各界面
+   与原英文字号视觉匹配、不重叠。
+3. 配置：把 data\config.txt 的 <language lang="..."> 设为 chinese。
+   游戏内「选项」里语言一栏会显示 CHINESE。
+
+二、安装 / 还原
+---------------
+- 本补丁已经帮你安装到：
+  D:\Steam\steamapps\common\Titan Souls
+  直接通过 Steam 启动游戏即可看到中文。
+
+- 如果以后 Steam「验证游戏文件完整性」把文件还原成了英文，
+  或者你换了电脑 / 重装游戏，双击 apply_cn.bat 即可重新安装。
+  （也可以把 apply_cn.bat 拖到游戏目录上执行，自动识别）
+
+- 想恢复原版英文：双击 restore_en.bat。
+
+三、注意事项
+------------
+1. 游戏内「选项 → 语言」（显示 CHINESE）不要改回 ENGLISH，否则会切回英文；
+   改回去后可以在同一处再选回 CHINESE。
+2. Steam 校验/更新可能覆盖 data\gametext.xml、IMG\Andrios-Font.ttf、
+   data\config.txt，发现变回英文时重新运行 apply_cn.bat 即可。
+3. 本补丁只替换文本、字体与语言设置，不修改 TITAN.exe，不触及存档，
+   不影响 Steam 成就。原文件已备份在 backup 文件夹。
+4. 文本为社区风格意译（非官方翻译），人名/泰坦名按中文习惯音译：
+   例如 Sludgeheart=污泥之心、Gol-Iath=戈尔-伊亚斯、Gol-Qayin=戈尔-卡因。
+5. 字体：Zpix（最像素），作者 SolidZORO；仅字体文件随补丁分发，版权归原作者。
+6. 发布说明：Steam 创意工坊里没有 Titan Souls 的汉化 mod（游戏不支持工坊），
+   网上 2015 年的 3DM/游侠汉化均针对当年的盗版整合版或破解版，
+   不适用于现在的 Steam 正版，因此本补丁是基于游戏原生文本与字体机制自制。
+
+四、文件清单
+------------
+apply_cn.bat / apply_cn.ps1      重新安装汉化
+restore_en.bat / restore_en.ps1  还原原版英文
+files\gametext.xml               含中文的游戏文本
+files\Andrios-Font.ttf           调整后的像素中文字体（Zpix）
+backup\                          原版 gametext.xml / 字体 / config 备份
+screenshots\                     实机效果截图（主菜单、选项、游戏内）
